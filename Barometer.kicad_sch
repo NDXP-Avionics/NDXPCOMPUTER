@@ -658,6 +658,18 @@
 			(embedded_fonts no)
 		)
 	)
+	(rectangle
+		(start 103.886 71.628)
+		(end 168.91 118.11)
+		(stroke
+			(width 0.254)
+			(type solid)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "d18d43bc-aa09-46b0-aa4a-16f50e77430c")
+	)
 	(text "Implement as part of the Rocket's state estimation solution. The Barometer provides low frequency, absolute altitude\nestimates to correct error that accumulates from the gyroscope and accelerometer estimates.\nChoose a part that is common and well known for these applications. It should communicate\nvia either I2C or SPI and should be rated for the g forces our rocket will experience."
 		(exclude_from_sim no)
 		(at 19.558 30.226 0)
@@ -668,6 +680,28 @@
 			(justify left)
 		)
 		(uuid "64178ff0-e3c7-4b3e-ae18-cba14081a854")
+	)
+	(text "Barometer"
+		(exclude_from_sim no)
+		(at 111.76 69.85 0)
+		(effects
+			(font
+				(size 1.905 1.905)
+				(thickness 0.381)
+				(bold yes)
+			)
+		)
+		(uuid "95896113-026f-429b-b34f-ec83228a064c")
+	)
+	(text "Operates in i2c mode\n"
+		(exclude_from_sim no)
+		(at 116.078 103.632 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "9d5b6fd7-d405-434a-920c-85b359ea7fa4")
 	)
 	(text "Barometer"
 		(exclude_from_sim no)
@@ -701,7 +735,7 @@
 	)
 	(no_connect
 		(at 130.81 93.98)
-		(uuid "0bda052c-18eb-40c1-aa9a-4ff51037e053")
+		(uuid "108a7068-570f-4b5f-88de-585d3518a991")
 	)
 	(wire
 		(pts
@@ -823,7 +857,7 @@
 		)
 		(uuid "fa380d87-45aa-45ba-85a0-06bbf6b400c7")
 	)
-	(hierarchical_label "SDA"
+	(hierarchical_label "BAR_SDA"
 		(shape input)
 		(at 130.81 96.52 180)
 		(effects
@@ -834,7 +868,7 @@
 		)
 		(uuid "83e62d85-9586-4460-abe2-af195bc93bed")
 	)
-	(hierarchical_label "SCLK"
+	(hierarchical_label "BAR_SCLK"
 		(shape input)
 		(at 130.81 99.06 180)
 		(effects
@@ -844,88 +878,6 @@
 			(justify right)
 		)
 		(uuid "e354da9e-48f2-45a7-8974-b7e77cf0a6d4")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 151.13 80.01 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "1a15dc88-c064-48f4-be66-b763bb4f2f1b")
-		(property "Reference" "C1"
-			(at 154.94 78.7399 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "100nf"
-			(at 154.94 81.2799 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_LGA:LGA-8_3x5mm_P1.25mm"
-			(at 152.0952 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 151.13 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Unpolarized capacitor"
-			(at 151.13 80.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c1b8610e-47d4-4670-94d0-055269c62d23")
-		)
-		(pin "2"
-			(uuid "56a8ab81-adc4-43bf-9d21-7c4270e2c0fa")
-		)
-		(instances
-			(project "NDXPCOMPUTER"
-				(path "/c7bd0dec-7404-4e51-bed2-f1eb6dfe0e4f/b505a1de-da7e-4cd7-9de1-ebba581cc177"
-					(reference "C1")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -939,7 +891,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "3f3ac6ca-13a5-47ea-a13f-9189114abf29")
-		(property "Reference" "#PWR01"
+		(property "Reference" "#PWR034"
 			(at 140.97 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -999,7 +951,7 @@
 		(instances
 			(project "NDXPCOMPUTER"
 				(path "/c7bd0dec-7404-4e51-bed2-f1eb6dfe0e4f/b505a1de-da7e-4cd7-9de1-ebba581cc177"
-					(reference "#PWR01")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -1017,7 +969,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "502be587-5800-4c09-9885-64f59d00e25e")
-		(property "Reference" "#PWR03"
+		(property "Reference" "#PWR033"
 			(at 140.97 83.82 0)
 			(hide yes)
 			(show_name no)
@@ -1077,7 +1029,89 @@
 		(instances
 			(project "NDXPCOMPUTER"
 				(path "/c7bd0dec-7404-4e51-bed2-f1eb6dfe0e4f/b505a1de-da7e-4cd7-9de1-ebba581cc177"
-					(reference "#PWR03")
+					(reference "#PWR033")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 151.13 80.01 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "61f1933d-48e2-4722-9afa-e4cf8194a57a")
+		(property "Reference" "C23"
+			(at 154.94 78.7399 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0u1"
+			(at 154.94 81.2799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
+			(at 152.0952 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 151.13 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 151.13 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "96f25124-48b1-49bd-9508-051557c0677b")
+		)
+		(pin "1"
+			(uuid "9eaa1afd-6394-457a-ac35-b343c66de534")
+		)
+		(instances
+			(project "NDXPCOMPUTER"
+				(path "/c7bd0dec-7404-4e51-bed2-f1eb6dfe0e4f/b505a1de-da7e-4cd7-9de1-ebba581cc177"
+					(reference "C23")
 					(unit 1)
 				)
 			)
@@ -1095,7 +1129,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b7b49bc4-60d9-435e-9740-61d7101e0c3f")
-		(property "Reference" "#PWR02"
+		(property "Reference" "#PWR035"
 			(at 151.13 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -1155,7 +1189,7 @@
 		(instances
 			(project "NDXPCOMPUTER"
 				(path "/c7bd0dec-7404-4e51-bed2-f1eb6dfe0e4f/b505a1de-da7e-4cd7-9de1-ebba581cc177"
-					(reference "#PWR02")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -1173,7 +1207,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e3376a2e-aef9-40bb-abd6-b1ca679c4edb")
-		(property "Reference" "U1"
+		(property "Reference" "U5"
 			(at 149.86 95.2499 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1266,7 +1300,7 @@
 		(instances
 			(project "NDXPCOMPUTER"
 				(path "/c7bd0dec-7404-4e51-bed2-f1eb6dfe0e4f/b505a1de-da7e-4cd7-9de1-ebba581cc177"
-					(reference "U1")
+					(reference "U5")
 					(unit 1)
 				)
 			)
