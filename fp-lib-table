@@ -13,4 +13,5 @@
 	(lib (name "SM03B-GHS-TB") (type "KiCad") (uri "${KIPRJMOD}/CUSTOM_PARTS/SM03B-GHS-TB/SM03B-GHS-TB.pretty") (options "") (descr ""))
 	(lib (name "LM66200DRLR") (type "KiCad") (uri "${KIPRJMOD}/CUSTOM_PARTS/LM66200DRLR/LM66200DRLR.pretty") (options "") (descr ""))
 	(lib (name "LORA1262-915") (type "KiCad") (uri "${KIPRJMOD}/CUSTOM_PARTS/LORA1262-915/LORA1262-915.pretty") (options "") (descr ""))
+	(lib (name "STM32") (type "KiCad") (uri "${KIPRJMOD}/CUSTOM_PARTS/STM32H743ZIT6/STM32H743ZIT6.pretty") (options "") (descr ""))
 )
